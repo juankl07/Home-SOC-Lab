@@ -1,6 +1,6 @@
 # 🛡️ Home SOC Lab — Build, Secure & Defend a Linux Environment
 
-A hands-on cybersecurity project where I built a small **Security Operations Center (SOC)** from scratch: I set up Linux servers, **secured and hardened** them, designed the network, added a **host firewall**, and finally deployed a **SIEM (Wazuh)** that **detects and classifies a live attack** using MITRE ATT&CK.
+A hands-on cybersecurity project where I built a small **Security Operations Center (SOC)** from scratch: I set up Linux servers, **secured and hardened** them, designed the network, added a **host firewall**, and finally deployed a **SIEM (Wazuh)** that **detects, classifies, and automatically responds to a live attack** using MITRE ATT&CK.
 
 Each lab builds on the previous one — from securing a single server to detecting threats across the environment, mirroring the real workflow of a junior SOC / security analyst.
 
@@ -8,11 +8,11 @@ Each lab builds on the previous one — from securing a single server to detecti
 
 ## 🧭 The journey
 ```
-Lab 1 ─► Lab 2 ─► Lab 3 ─► Lab 4 ─► Lab 5 ─► Lab 6 ─► Lab 7
- SSH      Harden   Static   Firewall  Wazuh    File      Vuln
- keys     SSH      IP       + nmap    SIEM     Integrity Detection
- ─────────────────────────────────   ────────────────────────────
-   SECURE THE SERVER · CONTROL ACCESS      MONITOR · DETECT · ASSESS
+Lab 1 ─► Lab 2 ─► Lab 3 ─► Lab 4 ─► Lab 5 ─► Lab 6 ─► Lab 7 ─► Lab 8
+ SSH      Harden   Static   Firewall  Wazuh    File      Vuln     Active
+ keys     SSH      IP       + nmap    SIEM     Integrity Detect   Response
+ ─────────────────────────────────   ──────────────────────────  ─────────
+   SECURE THE SERVER · CONTROL ACCESS     MONITOR · DETECT · ASSESS  RESPOND
 ```
 
 ## 📂 The labs
@@ -26,6 +26,7 @@ Lab 1 ─► Lab 2 ─► Lab 3 ─► Lab 4 ─► Lab 5 ─► Lab 6 ─► La
 | 🚨 5 | [Wazuh SIEM + Threat Detection](./Lab-5-Wazuh-SIEM) | Deploy a SIEM, simulate & detect a brute-force attack |
 | 🔎 6 | [File Integrity Monitoring](./Lab-6-File-Integrity-Monitoring) | Real-time file-tampering detection (diff, MITRE, compliance) |
 | 🩺 7 | [Vulnerability Detection](./Lab-7-Vulnerability-Detection) | Scan for known vulnerabilities (CVEs), ranked by severity |
+| 🛡️ 8 | [Active Response](./Lab-8-Active-Response) | Auto-block a brute-force attacker (detect → respond → recover) |
 
 > Click any lab for its own step-by-step README with screenshots.
 
@@ -46,15 +47,17 @@ Laptop ──SSH / Dashboard──► wazuh-server (SIEM: indexer + server + das
 - **Defensive security** — host firewall (default-deny), verification with `nmap`
 - **SIEM & detection** — Wazuh deployment, endpoint monitoring, log analysis
 - **Threat detection** — attack simulation, alert triage, **MITRE ATT&CK** mapping
+- **Vulnerability management** — CVE scanning and severity-based prioritization
+- **Automated response** — Active Response that auto-blocks an attacker (detect → respond → recover)
 - **Security mindset** — configure, then verify from an attacker's point of view
 
 ## 🧰 Tech stack
-`Linux (Ubuntu)` · `VirtualBox` · `OpenSSH` · `netplan` · `UFW` · `nmap` · `Wazuh 4.14 (SIEM)` · `MITRE ATT&CK`
+`Linux (Ubuntu)` · `VirtualBox` · `OpenSSH` · `netplan` · `UFW` · `nmap` · `Wazuh 4.14 (SIEM)` · `Active Response (firewall-drop)` · `CVE / CVSS` · `MITRE ATT&CK`
 
 ---
 
 ## 🚀 Next steps
-Lab 7 — Vulnerability Detection with Wazuh · cloud SIEM (Microsoft Sentinel on Azure) · Python log-analysis tooling.
+Cloud SIEM — Microsoft Sentinel on Azure · Python log-analysis tooling.
 
 ---
 *Cybersecurity learning project · 2026*
